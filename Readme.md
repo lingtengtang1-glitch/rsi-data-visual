@@ -72,3 +72,44 @@ yarn build   # 或 pnpm build
 
 1. **补丁会丢**：每次重新安装依赖后需要重新打（或改用 `patch-package` 固化）。
 2. **本仓库不产出业务功能**：它是前端画布组件库（`@horsecoder/visual-core`），本研究中只作为前端依赖使用，未做功能改造。
+
+---
+
+## 相关仓库
+
+| 仓库 | 地址 | 说明 |
+|---|---|---|
+| 后端 | https://github.com/lingtengtang1-glitch/rsi-data-spring-boot | 技能桥接、错误报告生成、任务编排 |
+| 前端 | https://github.com/lingtengtang1-glitch/rsi-data-platform | 任务选择、运行触发、报告展示 |
+| 画布框架 | https://github.com/lingtengtang1-glitch/rsi-data-visual | 技能链可视化组件库 |
+| 流程框架 | https://github.com/lingtengtang1-glitch/rsi-flow | 流程引擎（`cc.eamon.open:flow-*`） |
+---
+
+## 环境依赖
+
+### 运行环境
+
+| 依赖 | 版本 |
+|---|---|
+| Node.js | 20+（本项目在 Node 24 下验证） |
+| yarn / pnpm | 任意 |
+
+### 构建
+
+```bash
+yarn install
+yarn build      # 产物输出到 dist/（被 gitignore）
+```
+
+构建产物供 `rsi-data-platform` 通过 `file:` 依赖引用。
+
+### 已知补丁（node_modules，不进版本库）
+
+Node 24 下加载 `tslib` 会报：
+
+```
+Error loading tslib helper library
+```
+
+修复方式：删除 `node_modules/tslib/package.json` 里的 `exports` 字段。
+重新安装依赖后需要重新打补丁。
